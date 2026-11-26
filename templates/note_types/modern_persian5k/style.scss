@@ -26,10 +26,12 @@
 .card {
   /* LIGHT MODE */
   --target-word-color: #229a3e;
+  --hint-color: #fe640b;
 
   &.nightMode {
     /* DARK MODE */
     --target-word-color: #a6e3a1;
+    --hint-color: #fab387;
   }
 
   hr {
@@ -95,4 +97,29 @@
   border-bottom: 1px dashed var(--divider-bg-color);
   position: relative;
   display: inline-block;
+}
+
+/* ---------- HINTS ---------- */
+/* Stacks a hint on top of the (hidden) element it stands in for, so the hint
+   takes that element's place without shifting the layout when flipped. */
+.modern-persian5k-hint-slot {
+  display: grid;
+  align-items: center;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.modern-persian5k-hint {
+  color: var(--hint-color);
+}
+
+.modern-persian5k-synonym-hints {
+  font-size: var(--font-size-regular);
+  font-family: var(--font-family-arabic);
+}
+
+.modern-persian5k-reading-hints {
+  font-size: var(--font-size-medium);
 }

@@ -10,7 +10,13 @@
 <div class="modern-persian5k-word" dir="rtl">{{Word}}</div>
 <div class="modern-persian5k-romanization hidden">{{Word-Romanization}}</div>
 <hr />
-<div class="modern-persian5k-definition hidden">{{Definition}}</div>
+<div class="modern-persian5k-hint-slot">
+  <div class="modern-persian5k-definition hidden">{{Definition}}</div>
+  {{#Reading-Hints}}
+  <div class="modern-persian5k-hint modern-persian5k-reading-hints" dir="ltr">
+    <span class="modern-persian5k-hint-sign">≠</span> {{Reading-Hints}}</div>
+  {{/Reading-Hints}}
+</div>
 <hr />
 <div class="modern-persian5k-sentence modern-persian5k-color-target-word" dir="rtl">{{Sentence}}</div>
 <div class="modern-persian5k-romanization hidden">{{Sentence-Romanization}}</div>

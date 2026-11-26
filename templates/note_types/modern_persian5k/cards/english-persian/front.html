@@ -7,7 +7,13 @@
 [% endblock %]
 
 [% block body %]
-<div class="modern-persian5k-word hidden" dir="rtl">{{Word}}</div>
+<div class="modern-persian5k-hint-slot">
+  <div class="modern-persian5k-word hidden" dir="rtl">{{Word}}</div>
+  {{#Synonym-Hints}}
+  <div class="modern-persian5k-hint modern-persian5k-synonym-hints" dir="rtl">
+    <span class="modern-persian5k-hint-sign">≠</span> {{Synonym-Hints}}</div>
+  {{/Synonym-Hints}}
+</div>
 <div class="modern-persian5k-romanization hidden">{{Word-Romanization}}</div>
 <hr />
 <div class="modern-persian5k-definition">{{Definition}}</div>
