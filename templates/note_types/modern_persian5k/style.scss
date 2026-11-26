@@ -1,0 +1,98 @@
+/* CSS for the 'modern_persian5k' note type */
+
+@import "base/base";
+@import "replay-button/replay-button";
+
+/* ---------- GENERAL SETTINGS ---------- */
+:root {
+  --font-size-large: 34px;
+  --font-size-regular: 28px;
+  --font-size-medium: 18px;
+  --font-size-small: 14px;
+}
+
+/* ---------- FONTS ---------- */
+:root {
+  --font-family-arabic:
+    "Noto Sans Arabic", "noto_sans_arabic_bundled", Roboto, sans-serif;
+}
+
+@font-face {
+  font-family: "noto_sans_arabic_bundled";
+  src: url("_noto_sans_arabic.ttf");
+}
+
+/* ---------- COLORS ---------- */
+.card {
+  /* LIGHT MODE */
+  --target-word-color: #229a3e;
+
+  &.nightMode {
+    /* DARK MODE */
+    --target-word-color: #a6e3a1;
+  }
+
+  hr {
+    /* ---------- DIVIDER ---------- */
+    margin: clamp(0.5em, 4vh, 1em) 0;
+    background-color: transparent;
+    border-bottom: 1px dashed var(--divider-bg-color);
+  }
+}
+
+/* ---------- TEXT SELECTION ---------- */
+::selection {
+  background-color: var(--selected-text-bg-color);
+  color: var(--text-color);
+}
+
+/* ---------- LAYOUT ---------- */
+.modern-header,
+.modern-body {
+  text-align: center;
+}
+
+/* ---------- ELEMENTS ---------- */
+.modern-persian5k-part-of-speech {
+  font-size: var(--font-size-small);
+  color: var(--text-color-subtle);
+}
+
+.modern-persian5k-word {
+  font-size: var(--font-size-large);
+  font-family: var(--font-family-arabic);
+  color: var(--target-word-color);
+}
+
+.modern-persian5k-definition {
+  font-size: var(--font-size-medium);
+}
+
+.modern-persian5k-romanization {
+  font-size: var(--font-size-small);
+  color: var(--text-color-subtle);
+}
+
+.modern-persian5k-sentence {
+  font-size: var(--font-size-regular);
+  font-family: var(--font-family-arabic);
+}
+
+.modern-persian5k-sentence-meaning {
+  font-size: var(--font-size-medium);
+}
+
+.modern-persian5k-color-target-word b,
+.modern-persian5k-color-target-word strong {
+  color: var(--target-word-color);
+  font-weight: normal;
+}
+
+.modern-persian5k-hide-target-word b,
+.modern-persian5k-hide-target-word strong {
+  font-weight: normal;
+  color: transparent;
+  border-bottom: 1px dashed var(--divider-bg-color);
+  position: relative;
+  display: inline-block;
+}

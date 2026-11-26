@@ -1,0 +1,18 @@
+<!-- Front html for the 'modern_persian5k' note type - card 'persian-english' -->
+
+[% extends "components/base/base.html" %]
+
+[% block header %]
+<div class="modern-persian5k-part-of-speech">{{Part-of-Speech}}</div>
+[% endblock %]
+
+[% block body %]
+<div class="modern-persian5k-word" dir="rtl">{{Word}}</div>
+<div class="modern-persian5k-romanization hidden">{{Word-Romanization}}</div>
+<hr />
+<div class="modern-persian5k-definition hidden">{{Definition}}</div>
+<hr />
+<div class="modern-persian5k-sentence modern-persian5k-color-target-word" dir="rtl">{{Sentence}}</div>
+<div class="modern-persian5k-romanization hidden">{{Sentence-Romanization}}</div>
+<div class="modern-persian5k-sentence-meaning hidden">{{Sentence-Meaning}}</div>
+[% endblock %]
