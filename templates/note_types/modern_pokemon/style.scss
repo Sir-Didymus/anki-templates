@@ -1,0 +1,398 @@
+/* CSS for the 'modern_pokemon' note type */
+
+@import "base/base";
+@import "deck-info/deck-info";
+@import "back-extra/back-extra";
+
+/* ---------- GENERAL SETTINGS ---------- */
+:root {
+  --max-width: 520px;
+  --sprite-size: 192px; /* Gen 5 sprites are 96px: exactly 2x, so pixels stay crisp */
+}
+
+.card {
+  /* LIGHT MODE */
+  --pokemon-shell-top: #e8434f;
+  --pokemon-shell-bottom: #c42a39;
+  --pokemon-shell-edge: #a51f2d;
+  --pokemon-shell-text: #fff5f5;
+  --pokemon-panel-bg: var(--bg-color-primary);
+  --pokemon-screen-inner: #e6f0f9;
+  --pokemon-screen-outer: #c5d8ea;
+  --pokemon-screen-grid: rgba(76, 79, 105, 0.06);
+  --pokemon-chip-bg: var(--bg-color-secondary);
+  --pokemon-accent: var(--italic-color);
+
+  &.nightMode {
+    /* DARK MODE */
+    --pokemon-shell-top: #b8394a;
+    --pokemon-shell-bottom: #8f2636;
+    --pokemon-shell-edge: #6e1c29;
+    --pokemon-shell-text: #fde8ea;
+    --pokemon-screen-inner: #2c3651;
+    --pokemon-screen-outer: #1d2335;
+    --pokemon-screen-grid: rgba(205, 214, 244, 0.05);
+  }
+}
+
+/* ---------- TYPE COLOURS ----------
+   Field values are used as-is in `data-type`, so they must match exactly
+   ("Grass", "Psychic", …). Fairy is included for completeness, although
+   PokeMMO (Gen 5 mechanics) has no Fairy type. */
+$type-colors: (
+  "Normal": (#9fa19f, #fff),
+  "Fire": (#e62829, #fff),
+  "Water": (#2980ef, #fff),
+  "Electric": (#f5c000, #3b3000),
+  "Grass": (#3fa129, #fff),
+  "Ice": (#3dcef3, #08343f),
+  "Fighting": (#ff8000, #fff),
+  "Poison": (#9141cb, #fff),
+  "Ground": (#915121, #fff),
+  "Flying": (#81b9ef, #0d2d4d),
+  "Psychic": (#ef4179, #fff),
+  "Bug": (#91a119, #fff),
+  "Rock": (#afa981, #2f2b16),
+  "Ghost": (#704170, #fff),
+  "Dragon": (#5060e1, #fff),
+  "Dark": (#624d4e, #fff),
+  "Steel": (#60a1b8, #fff),
+  "Fairy": (#ef70ef, #fff),
+);
+
+/* ---------- EGG GROUP COLOURS ----------
+   PokeMMO's own names (Water A/B/C, Humanoid, Plant, Chaos, …). */
+$egg-colors: (
+  "Monster": #a0522d,
+  "Humanoid": #d4876a,
+  "Water A": #4f9ee8,
+  "Water B": #2f6fb5,
+  "Water C": #63c5d8,
+  "Bug": #91a119,
+  "Mineral": #8c8c9a,
+  "Flying": #81b9ef,
+  "Chaos": #8e6cc8,
+  "Field": #d9a441,
+  "Fairy": #ea76cb,
+  "Ditto": #b07fd6,
+  "Plant": #40a02b,
+  "Dragon": #5060e1,
+  "Genderless": #7f849c,
+  "Cannot Breed": #d20f39,
+);
+
+/* ---------- LAYOUT ---------- */
+.modern-body {
+  font-family: var(--font-family-sans);
+}
+
+.modern-pokemon-dex {
+  /* The red Pokédex shell */
+  padding: 0 12px 12px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, var(--pokemon-shell-top), var(--pokemon-shell-bottom));
+  box-shadow:
+    inset 0 -4px 0 var(--pokemon-shell-edge),
+    0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.nightMode .modern-pokemon-dex {
+  box-shadow:
+    inset 0 -4px 0 var(--pokemon-shell-edge),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- SHELL TOP: lens + LEDs + generation ---------- */
+.modern-pokemon-shell-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px;
+}
+
+.modern-pokemon-lens {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: radial-gradient(circle at 35% 30%, #b9e6ff 0 12%, #3aa0f0 30%, #1663b8 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  margin-right: 6px;
+}
+
+.modern-pokemon-led {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.modern-pokemon-led-red {
+  background: #ff6b6b;
+}
+
+.modern-pokemon-led-yellow {
+  background: #ffd43b;
+}
+
+.modern-pokemon-led-green {
+  background: #69db7c;
+}
+
+.modern-pokemon-gen {
+  margin-left: auto;
+  color: var(--pokemon-shell-text);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+/* ---------- PANEL ---------- */
+.modern-pokemon-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background-color: var(--pokemon-panel-bg);
+}
+
+/* ---------- NAMEPLATE ---------- */
+.modern-pokemon-nameplate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 14px;
+  border-radius: 12px;
+  background-color: var(--pokemon-chip-bg);
+}
+
+.modern-pokemon-number {
+  flex: none;
+  color: var(--text-color-subtle);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.modern-pokemon-name {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: var(--font-size-medium);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Type-in box on the front of the name card */
+.modern-pokemon-name-input {
+  center {
+    display: block;
+  }
+
+  #typeans {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4px 10px;
+    border: 2px dashed var(--pokemon-accent);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--pokemon-panel-bg);
+    color: var(--text-color);
+    font-family: var(--font-family-sans) !important;
+    font-size: 20px !important;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  #typeans:focus {
+    border-style: solid;
+  }
+}
+
+/* Comparison on the back of the name card */
+.modern-pokemon-name-answer {
+  code#typeans {
+    display: block;
+    background: none;
+    font-family: var(--font-family-sans) !important;
+    font-size: var(--font-size-medium) !important;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .typeGood {
+    color: var(--type-good-color);
+    background: none;
+  }
+
+  .typeBad {
+    color: var(--type-bad-color);
+    background: none;
+    text-decoration: line-through;
+  }
+
+  .typeMissed {
+    color: var(--type-missed-color);
+    background: none;
+  }
+}
+
+/* ---------- SCREEN ---------- */
+.modern-pokemon-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background-color: var(--pokemon-screen-outer);
+  background-image:
+    linear-gradient(var(--pokemon-screen-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pokemon-screen-grid) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 45%, var(--pokemon-screen-inner) 0%, var(--pokemon-screen-outer) 75%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.modern-pokemon-sprite {
+  /* Several images in the field (shouldn't happen): show them side by side */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  img {
+    display: block;
+    width: var(--sprite-size);
+    height: var(--sprite-size);
+    max-width: 100%;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.18));
+  }
+}
+
+/* ---------- TYPE / EGG GROUP ROWS ---------- */
+.modern-pokemon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modern-pokemon-label {
+  flex: none;
+  width: 7.4em;
+  white-space: nowrap;
+  color: var(--text-color-subtle);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.modern-pokemon-chips {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.modern-pokemon-chip {
+  flex: 1;
+  min-width: 6em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.modern-pokemon-type {
+  background-color: var(--pokemon-chip-bg);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+}
+
+@each $type, $colors in $type-colors {
+  .modern-pokemon-type[data-type="#{$type}"] {
+    background-color: nth($colors, 1);
+    color: nth($colors, 2);
+  }
+}
+
+.modern-pokemon-egg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--pokemon-chip-bg);
+  color: var(--text-color);
+  font-size: 14px;
+
+  &::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    background-color: var(--egg-color, var(--text-color-subtle));
+  }
+}
+
+@each $egg, $color in $egg-colors {
+  .modern-pokemon-egg[data-egg="#{$egg}"] {
+    --egg-color: #{$color};
+  }
+}
+
+/* ---------- HIDDEN + REVEALED SLOTS ---------- */
+.modern-pokemon-chip-hidden {
+  border: 2px dashed var(--pokemon-accent);
+  color: var(--pokemon-accent);
+  padding: 3px 12px;
+}
+
+.modern-pokemon-revealed {
+  box-shadow: 0 0 0 2px var(--pokemon-accent);
+  animation: modern-pokemon-pop 0.25s ease-out;
+}
+
+@keyframes modern-pokemon-pop {
+  from {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 6px transparent;
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Answer marker for Anki's scroll-to-answer; takes no space */
+.modern-pokemon-answer-anchor {
+  visibility: hidden;
+  margin: 0 !important;
+  height: 0 !important;
+}
+
+/* ---------- SMALL SCREENS ---------- */
+@media (max-width: 420px) {
+  .modern-pokemon-label {
+    width: 6.6em;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .modern-pokemon-chip {
+    min-width: 5em;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+}

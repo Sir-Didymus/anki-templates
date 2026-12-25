@@ -1,0 +1,13 @@
+<!-- Front html for the 'modern_pokemon' note type - card 'types' -->
+
+[% extends "components/base/base.html" %]
+
+[% from "note_types/modern_pokemon/partials/dex.html" import dex %]
+
+[% block header %]
+[% include "components/deck-info/deck-info.html" %]
+[% endblock %]
+
+[% block body %]
+[[ dex(hide="types") ]]
+[% endblock %]

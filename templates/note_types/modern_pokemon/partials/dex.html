@@ -1,0 +1,66 @@
+<!-- BEGIN HTML for the 'modern_pokemon' dex partial
+     Renders the Pokédex entry. Every card shows the same layout and hides
+     exactly one slot, like a cloze:
+
+       hide   = "name" | "types" | "egg-groups" | none   (front side)
+       reveal = "name" | "types" | "egg-groups" | none   (back side, highlights the slot)
+
+     On the name card the slot holds the type-in box ({{type:Name}}), which
+     Anki turns into an input on the front and into the comparison on the back. -->
+[% macro dex(hide=none, reveal=none) %]
+<div class="modern-pokemon-dex">
+  <div class="modern-pokemon-shell-top">
+    <span class="modern-pokemon-lens"></span>
+    <span class="modern-pokemon-led modern-pokemon-led-red"></span>
+    <span class="modern-pokemon-led modern-pokemon-led-yellow"></span>
+    <span class="modern-pokemon-led modern-pokemon-led-green"></span>
+    <span class="modern-pokemon-gen">{{Region}} · Gen {{Generation}}</span>
+  </div>
+
+  <div class="modern-pokemon-panel">
+    <div class="modern-pokemon-nameplate[% if reveal == 'name' %] modern-pokemon-revealed[% endif %]">
+      <span class="modern-pokemon-number">#{{DexNumber}}</span>
+      [% if hide == "name" %]
+      <span class="modern-pokemon-name modern-pokemon-name-input">{{type:Name}}</span>
+      [% elif reveal == "name" %]
+      <span class="modern-pokemon-name modern-pokemon-name-answer">{{type:Name}}</span>
+      [% else %]
+      <span class="modern-pokemon-name">{{Name}}</span>
+      [% endif %]
+    </div>
+
+    <div class="modern-pokemon-screen">
+      <div class="modern-pokemon-sprite">{{Sprite}}</div>
+    </div>
+
+    <div class="modern-pokemon-row">
+      <span class="modern-pokemon-label">Type</span>
+      <div class="modern-pokemon-chips[% if reveal == 'types' %] modern-pokemon-revealed[% endif %]">
+        [% if hide == "types" %]
+        <span class="modern-pokemon-chip modern-pokemon-chip-hidden">?</span>
+        [% else %]
+        <span class="modern-pokemon-chip modern-pokemon-type" data-type="{{Type1}}">{{Type1}}</span>
+        {{#Type2}}
+        <span class="modern-pokemon-chip modern-pokemon-type" data-type="{{Type2}}">{{Type2}}</span>
+        {{/Type2}}
+        [% endif %]
+      </div>
+    </div>
+
+    <div class="modern-pokemon-row">
+      <span class="modern-pokemon-label">Egg Group</span>
+      <div class="modern-pokemon-chips[% if reveal == 'egg-groups' %] modern-pokemon-revealed[% endif %]">
+        [% if hide == "egg-groups" %]
+        <span class="modern-pokemon-chip modern-pokemon-chip-hidden">?</span>
+        [% else %]
+        <span class="modern-pokemon-chip modern-pokemon-egg" data-egg="{{EggGroup1}}">{{EggGroup1}}</span>
+        {{#EggGroup2}}
+        <span class="modern-pokemon-chip modern-pokemon-egg" data-egg="{{EggGroup2}}">{{EggGroup2}}</span>
+        {{/EggGroup2}}
+        [% endif %]
+      </div>
+    </div>
+  </div>
+</div>
+[% endmacro %]
+<!-- END HTML for the 'modern_pokemon' dex partial -->

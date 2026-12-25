@@ -1,0 +1,16 @@
+<!-- Back html for the 'modern_pokemon' note type - card 'egg-groups' -->
+
+[% extends "components/base/base.html" %]
+
+[% from "note_types/modern_pokemon/partials/dex.html" import dex %]
+[% from "components/back-extra/back-extra.html" import back_extra %]
+
+[% block header %]
+[% include "components/deck-info/deck-info.html" %]
+[% endblock %]
+
+[% block body %]
+[[ dex(reveal="egg-groups") ]]
+<hr id="answer" class="modern-pokemon-answer-anchor" />
+[[ back_extra("Back Extra") ]]
+[% endblock %]
