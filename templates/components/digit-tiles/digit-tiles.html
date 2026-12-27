@@ -1,0 +1,9 @@
+<!-- BEGIN HTML for the 'digit-tiles' component
+     Displays a number with every digit on its own tile, so leading zeros
+     (e.g. "07" vs. "7") stand out. Falls back to the plain number if the
+     field contains anything other than digits. -->
+[% macro digit_tiles(field) %]
+<div class="modern-digit-tiles">{{[[ field ]]}}</div>
+[% include "components/digit-tiles/digit-tiles.js.html" %]
+[% endmacro %]
+<!-- END HTML for the 'digit-tiles' component -->

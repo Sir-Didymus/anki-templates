@@ -1,0 +1,44 @@
+/* BEGIN CSS for the 'digit-tiles' component */
+
+.card {
+  /* LIGHT MODE */
+  --digit-color: #8839ef;
+  --digit-tile-bg-color: var(--bg-color-secondary);
+
+  &.nightMode {
+    /* DARK MODE */
+    --digit-color: #cba6f7;
+  }
+}
+
+.modern-digit-tiles {
+  color: var(--digit-color);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-digit, 48px);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+/* Only set once the JS has split the number into tiles */
+.modern-digit-tiles-ready {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.18em;
+  letter-spacing: normal;
+}
+
+.modern-digit-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1em;
+  padding: 0.2em 0.22em;
+  border-radius: 0.2em;
+  background-color: var(--digit-tile-bg-color);
+  box-shadow: inset 0 -0.06em 0 rgba(0, 0, 0, 0.12);
+}
+
+/* END CSS for the 'digit-tiles' component */

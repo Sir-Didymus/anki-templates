@@ -1,0 +1,18 @@
+<!-- BEGIN JS for the 'digit-tiles' component -->
+<script>
+  (function () {
+    var elems = document.querySelectorAll(".modern-digit-tiles:not(.modern-digit-tiles-ready)");
+    elems.forEach(function (el) {
+      var digits = el.textContent.trim();
+      if (!/^\d+$/.test(digits)) return;
+      el.innerHTML = digits
+        .split("")
+        .map(function (d) {
+          return "<span class='modern-digit-tile'>" + d + "</span>";
+        })
+        .join("");
+      el.classList.add("modern-digit-tiles-ready");
+    });
+  })();
+</script>
+<!-- END JS for the 'digit-tiles' component -->

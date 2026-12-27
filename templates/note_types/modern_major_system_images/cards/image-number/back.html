@@ -1,0 +1,20 @@
+<!-- Back html for the 'modern_major_system_images' note type - card 'image-number' -->
+
+[% extends "components/base/base.html" %]
+
+[% from "components/back-extra/back-extra.html" import back_extra %]
+[% from "components/digit-tiles/digit-tiles.html" import digit_tiles %]
+
+[% block header %]
+[% include "components/deck-info/deck-info.html" %]
+[% endblock %]
+
+[% block body %]
+<div class="modern-major-system-images-word">{{Bildwort}}</div>
+{{#Bild}}
+<div class="modern-major-system-images-image">{{Bild}}</div>
+{{/Bild}}
+<hr id="answer" />
+[[ digit_tiles("Nummer") ]]
+[[ back_extra("Notizen") ]]
+[% endblock %]

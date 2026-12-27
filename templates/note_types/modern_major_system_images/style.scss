@@ -1,0 +1,58 @@
+/* CSS for the 'modern_major_system_images' note type */
+
+@import "base/base";
+@import "deck-info/deck-info";
+@import "back-extra/back-extra";
+@import "digit-tiles/digit-tiles";
+
+/* ---------- GENERAL SETTINGS ---------- */
+:root {
+  --font-size-digit: 52px;
+  --image-max-width: 320px;
+  --image-max-height: 40vh;
+}
+
+/* ---------- LAYOUT ---------- */
+.modern-body {
+  text-align: center;
+}
+
+/* ---------- ELEMENTS ---------- */
+.modern-major-system-images-word {
+  font-size: var(--font-size-large);
+  letter-spacing: 0.01em;
+}
+
+.modern-major-system-images-image {
+  /* More than one image in the field: show them side by side */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.75em;
+
+  img {
+    display: block;
+    margin: 0 auto;
+    width: auto;
+    height: auto;
+    max-width: unquote("min(100%, var(--image-max-width))");
+    max-height: var(--image-max-height);
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.nightMode .modern-major-system-images-image img {
+  /* Tone down bright images so they don't glare in dark mode */
+  filter: brightness(0.9);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- NOTES ---------- */
+.modern-back-extra {
+  text-align: left;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 3px solid var(--digit-color);
+}

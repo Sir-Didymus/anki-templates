@@ -1,0 +1,13 @@
+<!-- Front html for the 'modern_major_system_images' note type - card 'number-image' -->
+
+[% extends "components/base/base.html" %]
+
+[% from "components/digit-tiles/digit-tiles.html" import digit_tiles %]
+
+[% block header %]
+[% include "components/deck-info/deck-info.html" %]
+[% endblock %]
+
+[% block body %]
+[[ digit_tiles("Nummer") ]]
+[% endblock %]
